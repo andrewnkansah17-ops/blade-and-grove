@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blade &amp; Grove Lawn Care | Youth-Run Lawn Mowing in Spruce Grove &amp; Edmonton</title>
+  <style>
+    :root {
+      --charcoal-green: #0f241b;
+      --dark-green: #1b4332;
+      --neon-lime: #70e000;
+      --gold: #ffb703;
+      --pale-bg: #f4f7f5;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--pale-bg);
+      line-height: 1.6;
+    }
+    header {
+      background-color: var(--charcoal-green);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--neon-lime);
+    }
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .brand span { color: var(--neon-lime); }
+    .nav-cta {
+      background-color: var(--gold);
+      color: var(--charcoal-green);
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--charcoal-green) 0%, var(--dark-green) 100%);
+      color: var(--white);
+      padding: 4.25rem 1.5rem;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background-color: rgba(112, 224, 0, 0.15);
+      border: 1px solid var(--neon-lime);
+      color: var(--neon-lime);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 900;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #e5e7eb;
+      margin-bottom: 2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background-color: var(--neon-lime);
+      color: var(--charcoal-green);
+      padding: 0.9rem 1.85rem;
+      border-radius: 8px;
+      font-weight: 900;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 0.9rem 1.85rem;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      color: var(--charcoal-green);
+      margin-bottom: 0.5rem;
+      font-weight: 900;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .story-box {
+      background: var(--white);
+      border-left: 6px solid var(--neon-lime);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .story-box h2 {
+      color: var(--charcoal-green);
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+    .story-box p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-top: 5px solid var(--charcoal-green);
+    }
+    .card h3 {
+      color: var(--charcoal-green);
+      margin-bottom: 0.4rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .price-tag {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--dark-green);
+      margin: 0.4rem 0 1rem;
+    }
+    .card ul {
+      list-style: none;
+      color: var(--text-muted);
+    }
+    .card ul li {
+      margin-bottom: 0.45rem;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .card ul li::before {
+      content: "▸";
+      color: var(--dark-green);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    .areas-banner {
+      background-color: var(--charcoal-green);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 2.25rem;
+      text-align: center;
+      border-bottom: 4px solid var(--neon-lime);
+    }
+    .areas-banner h3 {
+      color: var(--neon-lime);
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+      font-weight: 800;
+    }
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1.1rem;
+    }
+    .pill {
+      background: var(--dark-green);
+      border: 1px solid var(--neon-lime);
+      color: var(--white);
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+    .quote-box {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2.25rem;
+      max-width: 650px;
+      margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 5px solid var(--neon-lime);
+    }
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-dark);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .submit-btn {
+      width: 100%;
+      background-color: var(--charcoal-green);
+      color: var(--neon-lime);
+      border: none;
+      padding: 0.95rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background-color: var(--dark-green);
+    }
+    footer {
+      background-color: var(--charcoal-green);
+      color: #d1d5db;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">BLADE &amp; <span>GROVE</span></div>
+      <a href="#quote" class="nav-cta">Get a Free Quote</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">Youth-Owned &amp; Operated • Run by a 13-Year-Old Local Entrepreneur</div>
+      <h1>Affordable, Hardworking Lawn Care in Spruce Grove &amp; Edmonton</h1>
+      <p>Hi, I'm Andrew Nkansah—a 13-year-old entrepreneur building my own summer lawn care business. I deliver sharp weekly cuts, clean trimming, and fresh garbage bin cleanups at neighbor-friendly prices.</p>
+      <div class="hero-buttons">
+        <a href="#quote" class="btn-primary">Request a Free Quote</a>
+        <a href="tel:8257859717" class="btn-secondary">Call / Text (825) 785-9717</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="story-box">
+      <h2>Why Hire a Young Local Entrepreneur?</h2>
+      <p>Starting Blade &amp; Grove Lawn Care at 13 means I work extra hard to earn every customer's trust. Because I don't have big company overhead, I can offer lower rates while still showing up on time, double-checking every edge, latching your backyard gate, and texting you a photo when your lawn is done.</p>
+    </div>
+
+    <h2 class="section-title">Neighbor-Friendly Services &amp; Pricing</h2>
+    <p class="section-subtitle">No contracts or hidden fees. Pay easily with cash or Interac e-Transfer after each visit.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Weekly Lawn Cut</h3>
+        <div class="price-tag">From $30 / visit</div>
+        <ul>
+          <li>Full front &amp; backyard mowing</li>
+          <li>String trimming along fences, trees &amp; beds</li>
+          <li>Grass clippings blown off sidewalks &amp; driveway</li>
+          <li>Same scheduled day every week</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Bi-Weekly Lawn Cut</h3>
+        <div class="price-tag">From $40 / visit</div>
+        <ul>
+          <li>Ideal for slower-growing yards</li>
+          <li>Full mowing, trimming &amp; blowing</li>
+          <li>Gate latched securely every time</li>
+          <li>Text photo when your yard is finished</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Garbage Can Cleanups</h3>
+        <div class="price-tag">From $15 / bin</div>
+        <ul>
+          <li>Deep scrub &amp; rinse of garbage, compost &amp; recycling bins</li>
+          <li>Removes sticky buildup, grime &amp; summer odors</li>
+          <li>Deodorized &amp; towel-dried inside</li>
+          <li>Easy add-on right after your lawn cut</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="areas-banner">
+      <h3>Proudly Serving Our Local Communities</h3>
+      <p>Dependable neighborhood routes across the Tri-Region and Greater Edmonton:</p>
+      <div class="area-pills">
+        <span class="pill">Spruce Grove</span>
+        <span class="pill">Stony Plain</span>
+        <span class="pill">Parkland County</span>
+        <span class="pill">Edmonton (All Areas)</span>
+        <span class="pill">Acheson &amp; Surrounding Acreages</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quote" style="padding-top: 1rem;">
+    <h2 class="section-title">Get Your Free Lawn Quote</h2>
+    <p class="section-subtitle">Fill out the details below or text a photo of your yard to <strong>(825) 785-9717</strong> for a fast quote.</p>
+    <div class="quote-box">
+      <form id="quoteForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number (for text/call)</label>
+          <input type="tel" id="phone" name="phone" placeholder="(825) 555-0123" required />
+        </div>
+        <div class="form-group">
+          <label for="address">Street Address &amp; City/Town</label>
+          <input type="text" id="address" name="address" placeholder="e.g., 123 Maple Ave, Spruce Grove" required />
+        </div>
+        <div class="form-group">
+          <label for="service">Service Needed</label>
+          <select id="service" name="service">
+            <option value="Weekly Mowing (From $30)">Weekly Lawn Mowing (From $30)</option>
+            <option value="Bi-Weekly Mowing (From $40)">Bi-Weekly Lawn Mowing (From $40)</option>
+            <option value="Garbage Can Cleanup (From $15/bin)">Garbage Can Cleanup (From $15 / bin)</option>
+            <option value="Mowing + Garbage Can Cleanup">Mowing + Garbage Can Cleanup Combo</option>
+            <option value="One-Time Cut">One-Time Cut</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="notes">Yard Notes (gate width, dog, number of bins, etc.)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Tell me a bit about your yard or bins..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Quote Request via Text / SMS</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>BLADE &amp; GROVE LAWN CARE</strong> • Owned &amp; Operated by Andrew Nkansah (Age 13)</p>
+    <p style="margin-top: 0.4rem;">Serving Spruce Grove, Stony Plain, Parkland County &amp; Edmonton, AB • Call/Text: (825) 785-9717</p>
+  </footer>
+
+  <script>
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const service = document.getElementById('service').value;
+      const notes = document.getElementById('notes').value;
+      const msg = `Hi Andrew! I'd like a quote.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0AService: ${encodeURIComponent(service)}%0ANotes: ${encodeURIComponent(notes)}`;
+      window.location.href = `sms:8257859717?body=${msg}`;
+    });
+  </script>
+
+</body>
+</html>
